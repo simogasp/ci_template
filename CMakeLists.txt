@@ -3,6 +3,9 @@ cmake_minimum_required(VERSION 3.10)
 project(ci-template VERSION 1.0.0 LANGUAGES CXX)
 
 option(BUILD_TESTS "Build tests" ON)
+option(ENABLE_WARNINGS_AS_ERRORS "Enable compiler warnings as errors" ON)
+
+include(cmake/CompilerWarnings.cmake)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -29,6 +32,7 @@ message(STATUS "spdlog found, version: ${spdlog_VERSION}")
 
 add_executable(hello src/main.cpp)
 target_link_libraries(hello PRIVATE spdlog::spdlog)
+set_project_warnings(hello WARNINGS_AS_ERRORS ${ENABLE_WARNINGS_AS_ERRORS})
 
 if(BUILD_TESTS)
     enable_testing()
