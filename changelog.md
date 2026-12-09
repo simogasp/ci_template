@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [cmake] switched to C++20 standard in the project configuration.
 - [ci] update vcpkg to 2026.07.27
+- [cmake] raised minimum required CMake version to 3.24
+- [cmake] switched to using FetchContent_MakeAvailable for spdlog instead of manual population.
 
 ### Deprecated
 
