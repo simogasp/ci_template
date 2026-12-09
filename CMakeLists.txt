@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.24)
 
 project(ci-template VERSION 1.0.0 LANGUAGES CXX)
 
@@ -20,11 +20,7 @@ if(NOT spdlog_FOUND)
             GIT_TAG   v1.16.0
         )
 
-        FetchContent_GetProperties(spdlog)
-        if(NOT spdlog_POPULATED)
-            FetchContent_Populate(spdlog)
-            add_subdirectory(${spdlog_SOURCE_DIR} ${spdlog_BINARY_DIR})
-        endif()
+        FetchContent_MakeAvailable(spdlog)
 
 endif()
 message(STATUS "spdlog found, version: ${spdlog_VERSION}")
